@@ -6,10 +6,12 @@
 <title>Cuerda Viva Música | Directorio de Músicos y Eventos de Cuerda</title>
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link <a href="#inicio" class="brand" style="display:flex;align-items:center;gap:10px">
-  <img src="logo.png" alt="Logo Cuerda Viva Música" style="height:38px;width:38px;border-radius:50%;object-fit:cover;border:1px solid rgba(200,150,62,.35)">
-  <span>Cuerda Viva Música</span>
-</a>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<meta name="description" content="Cuerda Viva Música: directorio verificado de músicos de cuerda y organizadores de eventos. Contactos protegidos, fichas revisadas manualmente y sin intermediarios." />
+<meta property="og:title" content="Cuerda Viva Música" />
+<meta property="og:description" content="El punto de encuentro de los músicos de cuerda con quienes buscan música en directo. Fichas verificadas y contactos protegidos." />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#14070a" />
 <style>
 :root{--bg:#0a0607;--surface:#150d10;--alt:#1e1318;--border:#3a2429;--primary:#d4a94f;--primary-h:#f1d58a;--text:#f6efe6;--muted:#b9a99d;--ok:#4ade80;--err:#f87171;--warn:rgba(212,169,79,.1);--serif:'Cormorant Garamond','Playfair Display',Georgia,'Times New Roman',serif;--sans:'Montserrat',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -49,6 +51,8 @@ nav{display:flex;gap:1.3rem;flex-wrap:wrap}nav a{color:var(--text);font-size:.74
 .card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--primary),transparent)}
 .card:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 22px rgba(212,169,79,.12)}
 .card-tag{display:inline-block;font-size:.66rem;text-transform:uppercase;letter-spacing:1.4px;color:var(--primary-h);border:1px solid rgba(212,169,79,.4);padding:.15rem .6rem;margin-bottom:.7rem;font-weight:600}
+.card img.foto{width:100%;height:210px;object-fit:cover;border-radius:2px;margin-bottom:.9rem;border:1px solid rgba(212,169,79,.3)}
+.filtros{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-bottom:1.6rem}.filtros select,.filtros input{max-width:230px}
 .card h3{font-size:1.5rem;margin-bottom:.25rem;line-height:1.2}.card p{color:#c9bbad;font-size:.9rem;margin-bottom:.6rem}.stars{color:var(--primary-h);font-size:.95rem;margin-bottom:.4rem}
 .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem;margin-bottom:1.1rem}
 .fg{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1rem}
@@ -84,11 +88,11 @@ footer{background:#060304;border-top:1px solid rgba(212,169,79,.5);padding:2.4re
 </head>
 <body>
 <header><div class="nav"><div class="brand">♪ Cuerda Viva <span>Música</span></div>
-<nav><a href="#inicio">Inicio</a><a href="#directorio">Músicos y Eventos</a><a href="#registro">Acceso y alta</a><a href="#sugerencias">Sugerencias</a><a href="#contacto">Contacto</a><a href="#privacidad">Privacidad</a><a href="https://instagram.com/cuerdavivamusica" target="_blank" rel="noopener noreferrer" class="nav-ig" aria-label="Instagram de Cuerda Viva Música">Instagram</a></nav></div></header>
+<nav><a href="#inicio">Inicio</a><a href="#como-funciona">Cómo funciona</a><a href="#directorio">Músicos y Eventos</a><a href="#oportunidades">Oportunidades</a><a href="#registro">Acceso y alta</a><a href="#sugerencias">Sugerencias</a><a href="#contacto">Contacto</a><a href="#privacidad">Privacidad</a><a href="https://instagram.com/cuerdavivamusica" target="_blank" rel="noopener noreferrer" class="nav-ig" aria-label="Instagram de Cuerda Viva Música">Instagram</a></nav></div></header>
 
 
 <section id="inicio" class="hero"><div class="curtain l"></div><div class="curtain r"></div><div class="spot"></div><div class="hero-in">
-<div class="badge">Fichas revisadas manualmente · Contactos protegidos</div>
+<div class="badge">Músicos verificables · Contactos protegidos</div>
 <h1>El punto de encuentro para los músicos de cuerda que buscan su lugar en el escenario</h1>
 <p>Una plataforma independiente creada para dar visibilidad real, fiabilidad y oportunidades laborales a intérpretes de cuerda mayores de 18 años y organizadores de conciertos en directo.</p>
 <div class="cta"><button type="button" class="btn btn-primary" onclick="mostrarRegistro()">Acceder o registrarme</button><a href="#directorio" class="btn btn-secondary">Explorar directorio</a></div>
@@ -99,20 +103,33 @@ footer{background:#060304;border-top:1px solid rgba(212,169,79,.5);padding:2.4re
 <main class="container">
 <section class="story-box">
 <h2 class="section-title">¿Cómo nace Cuerda Viva Música?</h2>
-<p>Detrás de cada violín, violonchelo, guitarra, contrabajo o arpa hay años de conservatorio, escuelas de música y miles de horas de estudio silencioso desde la infancia. Sin embargo, al cumplir la mayoría de edad y querer dar el salto al ámbito profesional, muchos jóvenes músicos de cuerda se encuentran con una realidad evidente: mientras los instrumentos de viento y percusión cuentan con una salida recurrente y constante en bandas, charangas, pasacalles, fallas y festejos populares, <strong>los intérpretes de cuerda disponen de muchos menos circuitos accesibles para darse a conocer e introducirse en el mercado laboral</strong>.</p>
-<p><strong>Cuerda Viva Música</strong> surge precisamente para equilibrar esa balanza: ofrecer un escaparate digno, especializado y directo donde promotores, salas, organizadores de eventos y público puedan encontrar músicos de cuerda y propuestas acústicas.</p>
+<p>Detrás de cada violín, violonchelo, guitarra, contrabajo o arpa hay años de conservatorio, escuelas de música y miles de horas de estudio silencioso desde la infancia. Al cumplir la mayoría de edad y querer dar el salto al ámbito profesional, esos músicos necesitan algo muy concreto: <strong>un lugar donde darse a conocer, mostrar cómo suenan y encontrar sus primeras oportunidades de trabajo</strong>.</p>
+<p><strong>Cuerda Viva Música</strong> nace para ser ese lugar: un escaparate digno, especializado y directo donde promotores, salas, organizadores de eventos y público puedan encontrar músicos de cuerda y propuestas acústicas, y donde los propios músicos puedan además descubrir cursos y orquestas jóvenes en España.</p>
 <div class="pillars">
 <div class="pillar"><h3>¿Qué encontrarás al registrarte?</h3><p>Un espacio dedicado exclusivamente a la cuerda frotada y pulsada, tanto para solistas y agrupaciones como para ciclos o conciertos, con visibilidad directa ante quienes buscan música en vivo.</p></div>
-<div class="pillar"><h3>Contactos protegidos</h3><p>Cada ficha se revisa manualmente antes de publicarse. Ningún dato de contacto es público: el músico decide si acepta cada solicitud y solo entonces se abre un chat privado entre las dos partes.</p></div>
+<div class="pillar"><h3>Contactos protegidos</h3><p>Los organizadores se revisan manualmente antes de poder contactar, y las fichas de músicos pueden llevar la insignia ✓ Comprobado tras verificar su enlace o Instagram. Ningún dato de contacto es público: el músico decide si acepta cada solicitud y solo entonces se abre un chat privado entre las dos partes.</p></div>
 <div class="pillar"><h3>Plataforma en evolución contigo</h3><p>Somos un proyecto de nueva creación abierto a crecer junto a la comunidad. Cuéntanos qué mejorarías a través del buzón de sugerencias.</p></div>
 </div>
 <div style="text-align:center"><button type="button" class="btn btn-primary" onclick="mostrarRegistro()">Solicitar mi alta como músico o evento</button></div>
 </section>
 
 
+
+<section id="como-funciona" class="story-box">
+<h2 class="section-title">Cómo funciona</h2>
+<p>Cuerda Viva Música pone en contacto a músicos de cuerda con personas y entidades que buscan música en directo, sin intermediarios ni comisiones. Así es el proceso, paso a paso y sin letra pequeña:</p>
+<div class="pillars">
+<div class="pillar"><h3>Si eres músico</h3><p>1. Te registras y confirmas tu correo con el enlace que te enviamos: tu ficha se publica al momento.<br>2. Si quieres, añades foto, un enlace a tu vídeo de YouTube o Instagram para que te escuchen y tu caché orientativo. Los vídeos no se suben a la web, se enlazan desde tu canal.<br>3. Cuando verificamos tu enlace o tu Instagram, tu ficha gana la insignia <strong>✓ Comprobado</strong>.<br>4. Recibes solicitudes con fecha, lugar, tarifa y condiciones de cancelación. Tú decides si aceptas; solo entonces se abre un chat privado.<br>5. Si os conviene, firmáis el acuerdo en la web y descargáis el PDF.</p></div>
+<div class="pillar"><h3>Si organizas un evento</h3><p>1. Te registras como entidad o particular y confirmas tu correo.<br>2. Revisamos tu ficha manualmente antes de que puedas contactar con músicos, normalmente en 24-48 horas laborables. Las entidades cuyo correo coincide con su web se aprueban automáticamente.<br>3. Buscas por instrumento y ciudad, escuchas sus vídeos y envías tu solicitud con las condiciones claras.<br>4. Si el músico acepta, se abre un chat privado para concretar los detalles.</p></div>
+<div class="pillar"><h3>Seguridad para todos</h3><p>· Ningún dato de contacto es público.<br>· Los organizadores nuevos tienen un límite de solicitudes hasta tener su primera valoración positiva.<br>· El chat avisa si alguien intenta sacar la conversación fuera de la plataforma o pedir dinero antes de cerrar el acuerdo. Una vez firmado por ambas partes, ya podéis intercambiar teléfonos libremente en el chat para el día del evento.<br>· Tras cada evento, ambas partes se valoran; sin valorar no se puede seguir contratando.<br>· Botón <strong>Reportar</strong> en cada acuerdo: revisamos cada aviso y suspendemos las cuentas que engañen.<br>· Nunca pagues por tocar ni envíes dinero por adelantado a desconocidos.<br>· El acuerdo firmado en la web deja constancia escrita de lo pactado y sirve como prueba si alguien incumple o no paga. Cuerda Viva Música solo pone en contacto: no cobra comisiones ni responde de los pagos entre usuarios.</p></div>
+</div>
+<div style="text-align:center"><button type="button" class="btn btn-primary" onclick="mostrarRegistro()">Crear mi cuenta</button></div>
+</section>
+
 <section id="directorio">
 <h2 class="section-title">Músicos y Eventos</h2>
-<p class="section-subtitle">Fichas publicadas tras una revisión manual. Los datos de contacto no son públicos.</p>
+<p class="section-subtitle">Los datos de contacto no son públicos. Busca la insignia ✓ Comprobado en las fichas verificadas.</p>
+<div class="filtros"><select id="fTipo" onchange="pintarDirectorio()"><option value="">Músicos y eventos</option><option value="musico">Solo músicos</option><option value="organizador">Solo eventos</option></select><select id="fInstr" onchange="pintarDirectorio()"><option value="">Todos los instrumentos</option></select><input type="text" id="fCiudad" placeholder="Buscar por ciudad..." oninput="pintarDirectorio()" /></div>
 <div id="gridCards" class="grid-cards"><p class="section-subtitle">Cargando fichas...</p></div>
 </section>
 
@@ -121,7 +138,7 @@ footer{background:#060304;border-top:1px solid rgba(212,169,79,.5);padding:2.4re
 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem;margin-bottom:.5rem">
 <h2 class="section-title" style="margin:0">Acceso y alta</h2>
 <button type="button" class="btn btn-secondary btn-sm" onclick="ocultarRegistro()">Cerrar</button></div>
-<p class="section-subtitle">Ninguna ficha se publica sin revisión manual. Tus datos de contacto nunca son públicos.</p>
+<p class="section-subtitle">Tus datos de contacto nunca son públicos. Los organizadores se revisan manualmente antes de poder contactar con músicos.</p>
 <div id="msg" class="status-msg"></div>
 
 
@@ -132,7 +149,7 @@ footer{background:#060304;border-top:1px solid rgba(212,169,79,.5);padding:2.4re
 <div class="fg"><label for="aPass">Contraseña (mínimo 8 caracteres)</label><input type="password" id="aPass" minlength="8" autocomplete="current-password" /><label class="chk"><input type="checkbox" onchange="$('aPass').type=this.checked?'text':'password'" />Mostrar contraseña</label></div>
 </div>
 <div class="row"><button type="button" id="bEntrar" class="btn btn-primary" onclick="entrar()">Entrar</button><button type="button" class="btn btn-secondary" onclick="irRegistro()">Crear cuenta</button></div>
-<p class="section-subtitle" style="margin-top:1rem">Escribe tu correo y una contraseña y pulsa Crear cuenta: en el siguiente paso elegirás si eres músico u organizador y completarás tu ficha. Recibirás un correo de confirmación y revisaremos tu ficha manualmente antes de publicarla.</p>
+<p class="section-subtitle" style="margin-top:1rem">Escribe tu correo y una contraseña y pulsa Crear cuenta: en el siguiente paso elegirás si eres músico u organizador y completarás tu ficha. Recibirás un correo de confirmación: al pulsar el enlace, tu ficha de músico se publica al momento. Si eres organizador, revisaremos tu ficha manualmente, normalmente en 24-48 horas laborables, antes de que puedas contactar con músicos.</p>
 </div>
 
 
@@ -167,8 +184,9 @@ footer{background:#060304;border-top:1px solid rgba(212,169,79,.5);padding:2.4re
 <div class="fg"><label>Tu Instagram (recomendado: es la forma más rápida de verificarte)</label><input type="text" name="instagram" maxlength="40" placeholder="@tucuenta" />
 <div class="chk"><input type="checkbox" id="c3" /><label for="c3">Autorizo a Cuerda Viva Música a seguir esta cuenta para comprobar que es mía. Tú también puedes seguirnos en <span class="igp"></span>.</label></div>
 <div class="grp-box" id="blGrupo" style="display:none"><div class="chk"><input type="checkbox" id="bgCheck" name="busca_grupo" /><label for="bgCheck">Aún no tengo grupo y me encantaría encontrar compañeros de cuerda en la web para tocar juntos: dúo, trío o cuarteto.</label></div><select name="formato_grupo" id="bgFormato" style="display:none"><option value="">¿Qué formación te apetece? (opcional)</option><option value="duo">Dúo</option><option value="trio">Trío</option><option value="cuarteto">Cuarteto</option><option value="cualquiera">Lo que vaya surgiendo</option></select></div></div>
+<div id="blExtraMus" style="display:none"><div class="fg"><label>Foto pública para tu ficha (enlace a una imagen tuya, opcional)</label><input type="text" name="foto_url" maxlength="300" placeholder="https://... (foto con tu instrumento)" /></div><div class="fg"><label>Vídeo público para que te escuchen (opcional)</label><input type="text" name="video_url" maxlength="300" placeholder="https://youtube.com/watch?v=..." /><span class="section-subtitle" style="margin:0">Pega el enlace a tu vídeo de YouTube o Instagram. No se suben vídeos a la web: el vídeo vive en tu canal y aquí solo se enlaza, así tu ficha carga rápida y tú controlas tu contenido.</span></div><div class="fg"><label>Caché orientativo (opcional)</label><input type="text" name="cache" maxlength="60" placeholder="Ej. Desde 120 € por actuación" /></div></div><input type="text" name="web_empresa" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true" /><p class="notice">Si añades enlaces públicos a tu YouTube, Instagram o web, podrán contactarte también fuera de la plataforma. Es tu elección: dentro de Cuerda Viva el acuerdo queda registrado y podéis valoraros; fuera, el trato es solo entre vosotros.</p>
 <div class="chk"><input type="checkbox" id="c1" required /><label for="c1">Confirmo que soy mayor de 18 años y que Cuerda Viva Música solo pone en contacto a las partes, sin ser parte de ningún acuerdo.</label></div>
-<div class="chk"><input type="checkbox" id="c2" required /><label for="c2">He leído y acepto la <a href="#privacidad" onclick="openPrivacyModal(event)">Política de Privacidad</a>.</label></div>
+<div class="chk"><input type="checkbox" id="c2" required /><label for="c2">He leído y acepto la <a href="#privacidad" onclick="openPrivacyModal(event)">Política de Privacidad</a> y el <a href="#" onclick="openLegalModal(event)">Aviso Legal y Condiciones de Uso</a>.</label></div>
 </div>
 <div class="row"><button type="submit" id="bPerfil" class="btn btn-primary">Enviar ficha para revisión</button><button type="button" id="bYaCuenta" class="btn btn-secondary" style="display:none" onclick="refrescar()">Volver</button></div>
 </form>
@@ -251,10 +269,26 @@ footer{background:#060304;border-top:1px solid rgba(212,169,79,.5);padding:2.4re
 </div></div>
 
 
+
+<section id="oportunidades">
+<h2 class="section-title" style="text-align:center">Oportunidades en España</h2>
+<p class="section-subtitle" style="text-align:center">Cursos de verano y orquestas jóvenes de cuerda en España, seleccionados y comprobados en sus webs oficiales. Última revisión: diciembre de 2026. Confirma siempre fechas y plazos en la web oficial antes de inscribirte.</p>
+<div class="grid-cards">
+<article class="card"><span class="card-tag">Orquesta joven · Madrid</span><h3>JORCAM 2027-2029</h3><p><strong>Plazo: hasta el 10 de enero de 2027.</strong> Audiciones presenciales del 4 al 14 de febrero de 2027 en Madrid. Menores de 25 años, sin requisito de residencia. Violín: concierto de Mozart 3, 4 o 5 (1.er movimiento). Violonchelo: concierto de Haydn en Do o Re mayor (1.er movimiento), más pasajes orquestales.</p><div class="row"><a class="btn btn-secondary btn-sm" href="https://fundacionorcam.org" target="_blank" rel="noopener noreferrer">Web oficial</a></div></article>
+<article class="card"><span class="card-tag">Orquesta joven · Valencia</span><h3>JOGV · Jove Orquestra de la Generalitat Valenciana</h3><p>Encuentros de invierno y verano con conciertos en la Comunitat Valenciana. Las audiciones para la bolsa de instrumentistas suelen convocarse entre enero y marzo. Estate atento a la web del Institut Valencià de Cultura.</p><div class="row"><a class="btn btn-secondary btn-sm" href="https://ivc.gva.es" target="_blank" rel="noopener noreferrer">Web oficial</a></div></article>
+<article class="card"><span class="card-tag">Curso de verano · Huesca</span><h3>Pirineos Classic · Música Activa, Canfranc</h3><p>Curso internacional para estudiantes de grado profesional, superior y posgrado, con clases individuales y camerata. Edición 2027 aún por publicar (suele anunciarse entre febrero y marzo). Referencia 2026: 8-18 de julio, desde 540 € solo matrícula, plazas por orden de inscripción.</p><div class="row"><a class="btn btn-secondary btn-sm" href="https://www.musicaactiva.com" target="_blank" rel="noopener noreferrer">Web oficial</a></div></article>
+<article class="card"><span class="card-tag">Curso de verano · Santiago de Compostela</span><h3>Música en Compostela</h3><p>Curso histórico de música española, unas dos semanas en agosto, con becas de alojamiento y manutención decididas por el claustro de profesores. Edición 2027 aún por publicar. Referencia 2026: 2-15 de agosto, inscripción 640 €. La admisión no está garantizada: se valora el currículum.</p><div class="row"><a class="btn btn-secondary btn-sm" href="https://www.musicaencompostela.es" target="_blank" rel="noopener noreferrer">Web oficial</a></div></article>
+<article class="card"><span class="card-tag">Curso de verano · Guadalajara</span><h3>Curso de Música Aldebarán, Sigüenza</h3><p>Clases individuales, orquesta, música de cámara y actividades de ocio, en régimen residencial y sin audición: plazas por orden de inscripción. Referencia: unos 500-535 € con alojamiento y pensión completa. Edición 2027 por confirmar en su web.</p><div class="row"><a class="btn btn-secondary btn-sm" href="https://www.cursodemusicaaldebaran.com" target="_blank" rel="noopener noreferrer">Web oficial</a></div></article>
+<article class="card"><span class="card-tag">Curso de verano · Asturias</span><h3>Curso Nacional de Música de Verano, Soto del Barco</h3><p>Todos los niveles, incluido final de superior y posgrado: clases individuales, conjuntos y música de cámara, talleres y conciertos. Referencia: 695 € con albergue y pensión completa. Edición 2027 por confirmar en su web.</p><div class="row"><a class="btn btn-secondary btn-sm" href="https://cursodemusicadeveranosotodelbarco.com" target="_blank" rel="noopener noreferrer">Web oficial</a></div></article>
+<article class="card"><span class="card-tag">Curso de verano · Jaén</span><h3>Beas con Cuerda, Beas de Segura</h3><p>Para estudiantes de superior y últimos cursos de profesional: clases individuales con profesores de orquestas nacionales, seccionales y conciertos, con alojamiento y comidas incluidos. Precio y criterios de admisión por publicar en su web.</p><div class="row"><a class="btn btn-secondary btn-sm" href="https://www.beasconcuerda.com" target="_blank" rel="noopener noreferrer">Web oficial</a></div></article>
+</div>
+<p class="section-subtitle" style="text-align:center">¿Conoces un curso u orquesta de cuerda en España que debería estar aquí? Cuéntanoslo en el buzón de sugerencias.</p>
+</section>
+
 <section id="sugerencias" class="form-box">
 <h2 class="section-title">Buzón de Sugerencias y Mejoras</h2>
 <p class="section-subtitle">Tu opinión nos ayuda a crecer. Cuéntanos qué funciones crees que le hacen falta a la página o qué cambiarías.</p>
-<form action="https://formsubmit.co/cuerdavivamusica@gmail.com" method="POST">
+<form action="https://formsubmit.co/hola@cuerdavivamusica.es" method="POST">
 <input type="hidden" name="_subject" value="Nueva Sugerencia Web - Cuerda Viva Música" /><input type="hidden" name="_template" value="table" /><input type="hidden" name="_captcha" value="false" />
 <div class="form-grid">
 <div class="fg"><label for="sn">Tu nombre o perfil (opcional)</label><input type="text" id="sn" name="Nombre_Sugerencia" /></div>
@@ -269,7 +303,7 @@ footer{background:#060304;border-top:1px solid rgba(212,169,79,.5);padding:2.4re
 <section id="contacto" class="form-box">
 <h2 class="section-title">Canal de Contacto</h2>
 <p class="section-subtitle">Para consultas generales, modificaciones de ficha o solicitudes de baja. También puedes escribirnos por Instagram: <a class="ig-link" href="https://instagram.com/cuerdavivamusica" target="_blank" rel="noopener noreferrer">@cuerdavivamusica</a>.</p>
-<form action="https://formsubmit.co/cuerdavivamusica@gmail.com" method="POST">
+<form action="https://formsubmit.co/hola@cuerdavivamusica.es" method="POST">
 <input type="hidden" name="_subject" value="Consulta Web - Cuerda Viva Música" /><input type="hidden" name="_template" value="table" /><input type="hidden" name="_captcha" value="false" />
 <div class="form-grid">
 <div class="fg"><label for="cn">Tu nombre *</label><input type="text" id="cn" name="Nombre" required /></div>
@@ -285,25 +319,25 @@ footer{background:#060304;border-top:1px solid rgba(212,169,79,.5);padding:2.4re
 
 <footer id="privacidad"><div class="footer-inner">
 <div class="privbox"><strong>Información básica sobre protección de datos:</strong><br />
-<strong>Responsable:</strong> Cuerda Viva Música (<a href="mailto:cuerdavivamusica@gmail.com">cuerdavivamusica@gmail.com</a>).<br />
+<strong>Responsable:</strong> Cuerda Viva Música (<a href="mailto:hola@cuerdavivamusica.es">hola@cuerdavivamusica.es</a>).<br />
 <strong>Finalidad:</strong> gestionar cuentas y fichas del directorio (con revisión manual), permitir acuerdos entre músicos y organizadores y responder consultas.<br />
 <strong>Legitimación:</strong> consentimiento expreso al marcar las casillas de aceptación (art. 6.1.a RGPD).<br />
 <strong>Datos:</strong> no solicitamos DNI, selfie ni teléfono. Los mensajes del chat solo los ven las dos partes de una solicitud aceptada y, si hay un reporte, el equipo administrador.<br />
 <strong>Destinatarios:</strong> Supabase, como encargado del alojamiento de datos en la UE (Fráncfort). Los formularios de sugerencias y contacto, y el aviso interno de nueva ficha (solo tipo, nombre y ciudad), usan FormSubmit como canal de envío al correo del responsable. No cedemos datos a terceros salvo obligación legal.<br />
-<strong>Derechos:</strong> acceso, rectificación, supresión, oposición y limitación escribiendo a <a href="mailto:cuerdavivamusica@gmail.com">cuerdavivamusica@gmail.com</a>, o reclamación ante la AEPD. <a href="#privacidad" onclick="openPrivacyModal(event)">Ver texto legal completo</a>.</div>
-<div class="fb"><span>&copy; 2026 Cuerda Viva Música · Comunidad Cultural Independiente</span><span><a href="#privacidad" onclick="openPrivacyModal(event)">Política de Privacidad</a> · <a href="mailto:cuerdavivamusica@gmail.com">cuerdavivamusica@gmail.com</a> · <a class="ig-link" href="https://instagram.com/cuerdavivamusica" target="_blank" rel="noopener noreferrer">Instagram @cuerdavivamusica</a> · <a href="#" onclick="entrarAdmin(event)" style="font-size:.75rem;opacity:.55">Administración</a></span></div>
+<strong>Derechos:</strong> acceso, rectificación, supresión, oposición y limitación escribiendo a <a href="mailto:hola@cuerdavivamusica.es">hola@cuerdavivamusica.es</a>, o reclamación ante la AEPD. <a href="#privacidad" onclick="openPrivacyModal(event)">Ver texto legal completo</a>.</div>
+<div class="fb"><span>&copy; 2026 Cuerda Viva Música · Comunidad Cultural Independiente</span><span><a href="#privacidad" onclick="openPrivacyModal(event)">Política de Privacidad</a> · <a href="#" onclick="openLegalModal(event)">Aviso Legal y Condiciones</a> · <a href="mailto:hola@cuerdavivamusica.es">hola@cuerdavivamusica.es</a> · <a class="ig-link" href="https://instagram.com/cuerdavivamusica" target="_blank" rel="noopener noreferrer">Instagram @cuerdavivamusica</a> · <a href="#" onclick="entrarAdmin(event)" style="font-size:.75rem;opacity:.55">Administración</a></span></div>
 </div></footer>
 
 
 <div id="privacyModal" class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal-card">
 <h2>Política de Privacidad — Cuerda Viva Música</h2>
-<h4>1. Responsable</h4><p>Cuerda Viva Música, correo de contacto <strong>cuerdavivamusica@gmail.com</strong>.</p>
+<h4>1. Responsable</h4><p>Cuerda Viva Música, correo de contacto <strong>hola@cuerdavivamusica.es</strong>.</p>
 <h4>2. Datos y finalidad</h4><p>Tratamos los datos que facilitas al crear tu cuenta y tu ficha: correo, nombre artístico o del evento, ciudad, descripción, enlace de comprobación y, según tu caso, cargo, datos del evento (tipo, fecha, lugar y referencia) y tu cuenta de Instagram, estudios y experiencia si decides facilitarlos, tu preferencia de unirte a otros músicos para formar dúo, trío o cuarteto si la marcas, además de las condiciones y firmas de los acuerdos los mensajes del chat y las valoraciones entre usuarios. La finalidad es revisar y publicar tu ficha, y permitir el contacto entre músicos y organizadores. No solicitamos DNI, selfie ni teléfono.</p>
 <h4>3. Base jurídica</h4><p>Tu consentimiento expreso (art. 6.1.a RGPD), otorgado al marcar las casillas antes de enviar cada formulario.</p>
 <h4>4. Visibilidad de los datos</h4><p>Solo son públicos el nombre artístico o del evento, el instrumento, la ciudad, la descripción, los estudios y la experiencia (si los añades) y la valoración media de las fichas aprobadas y, si la marcas, tu disponibilidad para formar dúo, trío o cuarteto con otros músicos; las fichas de organizadores particulares no se publican. El correo, el enlace de comprobación, el Instagram y los datos del evento los ve el equipo administrador para revisar la ficha. Los mensajes del chat solo los ven las dos partes de una solicitud aceptada y, si hay un reporte, el equipo administrador.</p>
 <h4>5. Conservación</h4><p>Conservamos tus datos mientras mantengas tu cuenta. Puedes pedir la baja y la supresión en cualquier momento por correo.</p>
 <h4>6. Destinatarios</h4><p>Supabase actúa como encargado del tratamiento y aloja los datos en la Unión Europea. Los formularios de sugerencias y contacto, y el aviso interno de nueva ficha (tipo, nombre y ciudad), se envían mediante FormSubmit al correo del responsable. No vendemos datos.</p>
-<h4>7. Derechos</h4><p>Puedes retirar tu consentimiento y ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a <strong>cuerdavivamusica@gmail.com</strong>, o reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).</p>
+<h4>7. Derechos</h4><p>Puedes retirar tu consentimiento y ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a <strong>hola@cuerdavivamusica.es</strong>, o reclamar ante la Agencia Española de Protección de Datos (www.aepd.es).</p>
 <div style="margin-top:1.25rem;text-align:right"><button type="button" class="btn btn-primary" onclick="closePrivacyModal()">Entendido, cerrar</button></div>
 </div></div>
 
@@ -327,15 +361,30 @@ footer{background:#060304;border-top:1px solid rgba(212,169,79,.5);padding:2.4re
 </div></div>
 
 
+
+<div id="legalModal" class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal-card">
+<h2>Aviso Legal y Condiciones de Uso</h2>
+<h4>1. Titular</h4><p>Cuerda Viva Música es una plataforma independiente de contacto entre músicos de cuerda mayores de 18 años y organizadores de eventos. Contacto: <strong>hola@cuerdavivamusica.es</strong>.</p>
+<h4>2. Qué es y qué no es la plataforma</h4><p>Cuerda Viva Música solo pone en contacto a las partes. No es agencia, no representa a músicos ni a organizadores, no cobra comisiones y no es parte de ningún acuerdo, contrato o pago entre usuarios. Cada usuario es responsable de cumplir sus obligaciones fiscales, laborales y de seguridad social derivadas de sus actuaciones.</p>
+<h4>3. Registro y veracidad</h4><p>Para registrarte debes ser mayor de 18 años y facilitar datos veraces. Cada ficha se revisa manualmente antes de publicarse y puede rechazarse o suspenderse si los datos no se pueden comprobar, son falsos o incumplen estas condiciones. Está prohibido suplantar a otra persona, crear cuentas falsas o usar la plataforma para engañar, acosar o enviar publicidad no solicitada.</p>
+<h4>4. Contacto y seguridad</h4><p>Los datos de contacto no son públicos. El chat privado solo se abre cuando el músico acepta una solicitud. Nunca pagues por tocar ni envíes dinero por adelantado a desconocidos. Si detectas un comportamiento sospechoso, usa el botón Reportar.</p>
+<h4>5. Acuerdos entre usuarios y su validez</h4><p>Las condiciones de cada actuación (fecha, lugar, tarifa, pago y cancelación) las fijan libremente las partes. Al aceptarlas y firmarlas en la plataforma, ambas prestan su consentimiento y el acuerdo queda registrado con fecha y hora, con una firma electrónica simple conforme al Reglamento eIDAS. Ese registro y el PDF descargable sirven como prueba de lo pactado y pueden utilizarse para reclamar su cumplimiento, por ejemplo ante un impago. No obstante, la plataforma no verifica la identidad con documento oficial, por lo que la insignia ✓ Comprobado significa únicamente que se ha comprobado el enlace o la cuenta de Instagram declarados. Si una parte incumple, la otra podrá reclamarle directamente lo pactado y los daños que acredite; Cuerda Viva Música no responde del incumplimiento ni del pago, aunque revisará cualquier reporte y podrá suspender la cuenta incumplidora.</p>
+<h4>5 bis. Intercambio de contactos y acuerdos fuera de la plataforma</h4><p>El contacto se mantiene dentro de la plataforma hasta que el acuerdo está firmado por ambas partes. A partir de ese momento, las partes pueden intercambiar libremente sus teléfonos en el chat para coordinarse el día del evento. Ten en cuenta que si publicas en tu ficha enlaces a tu YouTube, Instagram o web, otras personas podrán localizarte y contactarte también fuera de Cuerda Viva Música: es tu decisión y puede darte más oportunidades. Si acordáis una actuación fuera de la plataforma, ese acuerdo es exclusivamente entre vosotros: no quedará constancia en la web, no podréis valoraros y Cuerda Viva Música no podrá mediar ni responder de su cumplimiento. Por vuestra seguridad, recomendamos cerrar siempre el acuerdo dentro de la plataforma.</p>
+<h4>6. Contenido del usuario</h4><p>Al publicar tu ficha garantizas que la descripción, la foto y el vídeo son tuyos o tienes permiso para usarlos, y autorizas su publicación en el directorio mientras tu ficha esté activa.</p>
+<h4>7. Responsabilidad</h4><p>La plataforma se ofrece tal cual, sin garantía de disponibilidad continua ni de que un contacto acabe en contratación. Cuerda Viva Música no cobra comisiones, no gestiona pagos y no garantiza la profesionalidad de los músicos ni la solvencia de los organizadores. No respondemos de los incumplimientos entre usuarios; nuestra obligación es actuar con diligencia ante los reportes, pudiendo suspender o eliminar cuentas que engañen o incumplan estas condiciones. Cada usuario es responsable de sus obligaciones fiscales y de Seguridad Social derivadas de sus actuaciones.</p>
+<h4>8. Cambios</h4><p>Estas condiciones pueden actualizarse; la versión vigente será la publicada en esta página.</p>
+<div style="margin-top:1.25rem;text-align:right"><button type="button" class="btn btn-primary" onclick="closeLegalModal()">Entendido, cerrar</button></div>
+</div></div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 const SB_URL='https://gnptyanshmecpsrrosky.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImducHR5YW5zaG1lY3BzcnJvc2t5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUyMDgyOTEsImV4cCI6MjExMDc4NDI5MX0.3SgJX2QW4WuZ-n9VSGYF_vDz0CAONexYcQ4_zFhqHw8';
 const IG_PLATAFORMA='@cuerdavivamusica';
-const MSG_CONTACTO='Tu solicitud ha sido rechazada en los tres intentos. Contacta con cuerdavivamusica@gmail.com para solicitar su aprobación.';
+const MSG_CONTACTO='Tu solicitud ha sido rechazada en los tres intentos. Contacta con hola@cuerdavivamusica.es para solicitar su aprobación.';
 const MSG_VAL='Antes debes valorar los eventos que ya han terminado (mira «Valoraciones pendientes» en tu panel).';
-const MSG_EXISTE='Ese correo ya existe. Entra con tu usuario y clave. Si no la recuerdas, escribe a cuerdavivamusica@gmail.com y te enviaremos una contraseña aleatoria para que después elijas la tuya.';
+const MSG_EXISTE='Ese correo ya existe. Entra con tu usuario y clave. Si no la recuerdas, escribe a hola@cuerdavivamusica.es y te enviaremos una contraseña aleatoria para que después elijas la tuya.';
 const sb=supabase.createClient(SB_URL,SB_KEY);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -401,7 +450,7 @@ function modoCuenta(reg){
 function camposTipo(){
   const f=$('fPerfil'),org=f.tipo.value==='organizador',sub=f.subtipo.value;
   $('restoFicha').style.display=f.tipo.value?'block':'none';$('blInstr').style.display=org?'none':'block';
-  $('blOrg').style.display=org?'block':'none';$('blGrupo').style.display=(f.tipo.value==='musico')?'block':'none';if(f.tipo.value!=='musico'){$('bgCheck').checked=false;toggleGrupo('bgCheck','bgFormato');}
+  $('blOrg').style.display=org?'block':'none';$('blGrupo').style.display=(f.tipo.value==='musico')?'block':'none';$('blExtraMus').style.display=(f.tipo.value==='musico')?'block':'none';if(f.tipo.value!=='musico'){$('bgCheck').checked=false;toggleGrupo('bgCheck','bgFormato');}
   $('blEntidad').style.display=(org&&sub==='entidad')?'block':'none';
   $('blPart').style.display=(org&&sub==='particular')?'block':'none';
   f.instrumento.required=f.tipo.value==='musico';f.subtipo.required=org;f.cargo.required=org&&sub==='entidad';
@@ -413,7 +462,7 @@ function irRegistro(){
   regEmail=email;regPass=pw;msg('');$('fPerfil').reset();camposTipo();$('notaRech').style.display='none';$('regDe').textContent=email;modoCuenta(true);vista('vPerfil');
 }
 async function avisarAdmin(p){
-  try{await fetch('https://formsubmit.co/ajax/cuerdavivamusica@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Nueva ficha pendiente de revisión - Cuerda Viva Música',Tipo:p.tipo,Nombre:p.nombre,Ciudad:p.ciudad,Aviso:'Entra en la web, Acceso y alta, Panel de administración para revisarla.'})});}catch(e){}
+  try{await fetch('https://formsubmit.co/ajax/hola@cuerdavivamusica.es',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Nueva ficha pendiente de revisión - Cuerda Viva Música',Tipo:p.tipo,Nombre:p.nombre,Ciudad:p.ciudad,Aviso:'Entra en la web, Acceso y alta, Panel de administración para revisarla.'})});}catch(e){}
 }
 function entrarAdmin(e){e.preventDefault();modoAdmin=true;$('registro').classList.add('open');refrescar();}
 function salirAdmin(){modoAdmin=false;refrescar();}
@@ -435,7 +484,7 @@ async function cargarAdmin(){
     const igl=ig?(/^[A-Za-z0-9._]{1,30}$/.test(ig)?`<a href="https://instagram.com/${ig}" target="_blank" rel="noopener noreferrer">@${ig}</a>`:esc(p.instagram)):'—';
     const org=p.tipo!=='organizador'?'':(p.subtipo==='entidad'?`<br>Entidad · Cargo: ${esc(p.cargo)}`:`<br>Particular · ${esc(p.evento_tipo)} el ${esc(p.evento_fecha)} en ${esc(p.evento_lugar)}<br>Referencia: ${esc(p.referencia)}`);
     const b=(e,t,c)=>`<button class="btn ${c} btn-sm" onclick="decidir('${p.id}','${e}')">${t}</button>`;
-    return `<div class="ac"><h4>${p.tipo==='musico'?'Músico':'Organizador'}: ${esc(p.nombre)} (${esc(p.ciudad)})${p.verificado?' ✓':''}</h4>${esc(p.instrumento||'')}<br>${esc(p.descripcion)}${org}<br>Enlace: ${enl}<br>Instagram: ${igl}${p.busca_grupo?'<br>Busca formar grupo: '+esc(p.formato_grupo||'cualquier formato'):''}<br>Código de verificación (debe llegar por mensaje privado de Instagram a @cuerdavivamusica desde la cuenta indicada o, si no tiene Instagram, por correo a cuerdavivamusica@gmail.com desde su email de registro): <strong>${esc(p.codigo)}</strong><br>Correo: ${esc(p.email)}<br>Recibida: ${new Date(p.creado).toLocaleString('es-ES')}<div class="row">${est!=='aprobado'?b('aprobado','Aprobar','btn-primary'):''}${est!=='rechazado'?b('rechazado','Rechazar','btn-secondary'):''}${est==='aprobado'?b('suspendido','Suspender','btn-secondary'):''}${est!=='pendiente'&&est!=='aprobado'?b('pendiente','Volver a pendiente','btn-secondary'):''}${est==='aprobado'?`<button class="btn btn-secondary btn-sm" onclick="verificar('${p.id}',${!p.verificado})">${p.verificado?'Quitar insignia':'Marcar comprobado'}</button>`:''}</div></div>`;
+    return `<div class="ac"><h4>${p.tipo==='musico'?'Músico':'Organizador'}: ${esc(p.nombre)} (${esc(p.ciudad)})${p.verificado?' ✓':''}</h4>${esc(p.instrumento||'')}<br>${esc(p.descripcion)}${org}<br>Enlace: ${enl}<br>Instagram: ${igl}${p.busca_grupo?'<br>Busca formar grupo: '+esc(p.formato_grupo||'cualquier formato'):''}<br>Código de verificación (debe llegar por mensaje privado de Instagram a @cuerdavivamusica desde la cuenta indicada o, si no tiene Instagram, por correo a hola@cuerdavivamusica.es desde su email de registro): <strong>${esc(p.codigo)}</strong><br>Correo: ${esc(p.email)}<br>Recibida: ${new Date(p.creado).toLocaleString('es-ES')}<div class="row">${est!=='aprobado'?b('aprobado','Aprobar','btn-primary'):''}${est!=='rechazado'?b('rechazado','Rechazar','btn-secondary'):''}${est==='aprobado'?b('suspendido','Suspender','btn-secondary'):''}${est!=='pendiente'&&est!=='aprobado'?b('pendiente','Volver a pendiente','btn-secondary'):''}${est==='aprobado'?`<button class="btn btn-secondary btn-sm" onclick="verificar('${p.id}',${!p.verificado})">${p.verificado?'Quitar insignia':'Marcar comprobado'}</button>`:''}</div></div>`;
   }).join('');
 }
 async function verificar(id,v){const {error}=await sb.rpc('admin_set_verificado',{p_id:id,p_v:v});if(error){msg('No se pudo actualizar.');return;}msg(v?'Marcada como comprobada.':'Insignia retirada.',true);cargarAdmin();}
@@ -458,6 +507,9 @@ async function cargarChat(){
 }
 async function enviarMsg(){
   const t=$('chatTxt').value.trim();if(!t)return;
+  const firmado=AC[chatId]&&AC[chatId].estado==='firmado';
+  const sospechoso=!firmado&&/(\+?\d[\s.-]?){9,}|[\w.+-]+@[\w-]+\.[a-z]{2,}|whatsapp|wa\.me|telegram|bizum|transferencia anticipada|paga(r)? (antes|por adelantado)/i.test(t);
+  if(sospechoso&&!confirm('Aviso de seguridad: parece que el mensaje contiene un teléfono, un correo o una petición de pago. Por vuestra seguridad, mantened la conversación dentro de Cuerda Viva Música hasta que el acuerdo esté cerrado. ¿Enviar de todas formas?'))return;
   const {error}=await sb.from('mensajes').insert({acuerdo_id:chatId,autor_id:yo.id,texto:t});
   if(error){$('chatMsg').textContent='No se pudo enviar el mensaje.';$('chatMsg').className='status-msg status-err';return;}
   $('chatTxt').value='';cargarChat();
@@ -468,7 +520,7 @@ async function reportar(acId,otroId){
   const {error}=await sb.from('reportes').insert({reporter_id:yo.id,reportado_id:otroId,acuerdo_id:acId,motivo:motivo.trim().slice(0,500)});
   if(error){msg('No se pudo enviar el reporte.');return;}
   msg('Reporte enviado. Lo revisaremos lo antes posible.',true);
-  try{fetch('https://formsubmit.co/ajax/cuerdavivamusica@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'NUEVO REPORTE - Cuerda Viva Música',Aviso:'Hay un reporte nuevo. Revísalo en Administración, Reportes.'})});}catch(e){}
+  try{fetch('https://formsubmit.co/ajax/hola@cuerdavivamusica.es',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'NUEVO REPORTE - Cuerda Viva Música',Aviso:'Hay un reporte nuevo. Revísalo en Administración, Reportes.'})});}catch(e){}
 }
 async function abrirEditar(){
   const {data:fi}=await sb.rpc('mi_ficha');if(!fi){msg('No se pudo cargar tu ficha.');return;}
@@ -504,21 +556,27 @@ sb.auth.onAuthStateChange(()=>{if($('registro').classList.contains('open'))refre
 $('fPerfil').addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target;
   const v=n=>f[n].value.trim()||null,org=f.tipo.value==='organizador',sub=org?f.subtipo.value:'',ent=sub==='entidad',par=sub==='particular';
-  const d={tipo:f.tipo.value,subtipo:org?sub:null,nombre:v('nombre'),instrumento:f.instrumento.value||null,ciudad:v('ciudad'),descripcion:v('descripcion'),enlace:v('enlace'),cargo:ent?v('cargo'):null,evento_tipo:par?v('evento_tipo'):null,evento_fecha:par?v('evento_fecha'):null,evento_lugar:par?v('evento_lugar'):null,referencia:par?v('referencia'):null,instagram:$('c3').checked?v('instagram'):null,busca_grupo:(f.tipo.value==='musico'&&$('bgCheck').checked),formato_grupo:(f.tipo.value==='musico'&&$('bgCheck').checked)?(f.formato_grupo.value||null):null};
+  if(f.web_empresa.value){msg('Solicitud enviada. Revisa tu correo y pulsa el enlace de confirmación.',true);return;}
+  const enlOk=/^(https?:\/\/)?[\w.-]+\.[a-z]{2,}(\/\S*)?$/i.test(f.enlace.value.trim());
+  if(!enlOk){msg('El enlace de comprobación no parece válido. Pega la dirección completa de tu web, Instagram o vídeo.');return;}
+  const igv=f.instagram.value.trim().replace(/^@/,'');
+  if(igv&&!/^[A-Za-z0-9._]{1,30}$/.test(igv)){msg('El usuario de Instagram no parece válido. Escríbelo sin espacios, por ejemplo @tucuenta.');return;}
+  const d={tipo:f.tipo.value,subtipo:org?sub:null,nombre:v('nombre'),instrumento:f.instrumento.value||null,ciudad:v('ciudad'),descripcion:v('descripcion'),enlace:v('enlace'),cargo:ent?v('cargo'):null,evento_tipo:par?v('evento_tipo'):null,evento_fecha:par?v('evento_fecha'):null,evento_lugar:par?v('evento_lugar'):null,referencia:par?v('referencia'):null,instagram:$('c3').checked?v('instagram'):null,busca_grupo:(f.tipo.value==='musico'&&$('bgCheck').checked),formato_grupo:(f.tipo.value==='musico'&&$('bgCheck').checked)?(f.formato_grupo.value||null):null,foto_url:f.tipo.value==='musico'?v('foto_url'):null,video_url:f.tipo.value==='musico'?v('video_url'):null,cache:f.tipo.value==='musico'?v('cache'):null};
   if(!yo){
     const b=$('bPerfil');if(b.disabled)return;esperar(b,60,'Crear cuenta y enviar ficha');
     const email=regEmail,password=regPass;
     const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin,data:d}});
     if(error){msg(traducir(error));return;}
     if(data.user&&data.user.identities&&!data.user.identities.length){await correoExistente(email,password,d);return;}
-    f.reset();camposTipo();regPass='';vista('vAuth');msg('Solicitud enviada. Revisa tu correo (mira también en spam) y pulsa el enlace de confirmación. Después revisaremos tu ficha manualmente.',true);
+    f.reset();camposTipo();regPass='';vista('vAuth');msg('Solicitud enviada. Revisa tu correo (mira también en spam) y pulsa el enlace de confirmación para activar tu cuenta.',true);
     return;
   }
   if(miPerfil&&miPerfil.estado==='rechazado'){await reenviar(d);return;}
-  const {error}=await sb.from('perfiles').insert({id:yo.id,...d});
+  let {error}=await sb.from('perfiles').insert({id:yo.id,...d});
+  if(error&&/foto_url|video_url|cache/.test(error.message||'')){const d2={...d};delete d2.foto_url;delete d2.video_url;delete d2.cache;({error}=await sb.from('perfiles').insert({id:yo.id,...d2}));}
   if(error){msg('No se pudo guardar la ficha. Inténtalo de nuevo.');return;}
   avisarAdmin(d);
-  refrescar();msg('Ficha enviada. La revisaremos manualmente antes de publicarla.',true);
+  refrescar();msg('Ficha enviada. Si eres músico ya está publicada; si eres organizador la revisaremos manualmente, normalmente en 24-48 horas laborables.',true);
 });
 
 
@@ -551,15 +609,30 @@ async function resetClave(){
   const {data,error}=await sb.rpc('admin_reset_password',{p_email:em});
   if(error){msg(String(error.message).includes('correo_no_encontrado')?'No existe ninguna cuenta con ese correo.':'No se pudo generar la contraseña.');return;}
   $('admResetEmail').value='';
-  alert('Contraseña temporal para '+em+':\n\n'+data+'\n\nEnvíasela por correo desde cuerdavivamusica@gmail.com. Al entrar tendrá que elegir una nueva.');
+  alert('Contraseña temporal para '+em+':\n\n'+data+'\n\nEnvíasela por correo desde hola@cuerdavivamusica.es. Al entrar tendrá que elegir una nueva.');
 }
+let DIR=[];
 async function cargarDirectorio(){
   const g=$('gridCards');
-  const {data,error}=await sb.from('perfiles').select('id,tipo,nombre,instrumento,ciudad,descripcion,estudios,experiencia,verificado,busca_grupo,formato_grupo').eq('estado','aprobado').order('creado',{ascending:false});
-  if(error||!data||!data.length){g.innerHTML='<p class="section-subtitle">Todavía no hay fichas publicadas. ¡Sé el primero en registrarte!</p>';return;}
+  let {data,error}=await sb.from('perfiles').select('id,tipo,nombre,instrumento,ciudad,descripcion,estudios,experiencia,verificado,busca_grupo,formato_grupo,foto_url,video_url,cache').eq('estado','aprobado').order('creado',{ascending:false});
+  if(error){({data,error}=await sb.from('perfiles').select('id,tipo,nombre,instrumento,ciudad,descripcion,estudios,experiencia,verificado,busca_grupo,formato_grupo').eq('estado','aprobado').order('creado',{ascending:false}));}
+  if(error||!data||!data.length){DIR=[];g.innerHTML='<p class="section-subtitle">Todavía no hay fichas publicadas. ¡Sé el primero en registrarte!</p>';return;}
   const {data:md}=await sb.rpc('medias',{p_ids:data.map(p=>p.id)});const M={};(md||[]).forEach(m=>M[m.user_id]=m);
+  DIR=data.map(p=>({...p,_media:M[p.id]}));
+  const ins=[...new Set(DIR.map(p=>p.instrumento).filter(Boolean))].sort();
+  const sel=$('fInstr'),actual=sel.value;
+  sel.innerHTML='<option value="">Todos los instrumentos</option>'+ins.map(i=>`<option${i===actual?' selected':''}>${esc(i)}</option>`).join('');
+  pintarDirectorio();
+}
+function pintarDirectorio(){
+  const g=$('gridCards');if(!DIR.length)return;
+  const t=$('fTipo').value,i=$('fInstr').value,c=$('fCiudad').value.trim().toLowerCase();
+  const lista=DIR.filter(p=>(!t||p.tipo===t)&&(!i||p.instrumento===i)&&(!c||(p.ciudad||'').toLowerCase().includes(c)));
+  if(!lista.length){g.innerHTML='<p class="section-subtitle">Ninguna ficha coincide con ese filtro todavía. Prueba con otra ciudad o instrumento.</p>';return;}
   const puede=miPerfil&&miPerfil.tipo==='organizador'&&miPerfil.estado==='aprobado';
-  g.innerHTML=data.map(p=>{const m=M[p.id];return `<article class="card"><span class="card-tag">${p.tipo==='musico'?'Músico':'Evento'} · ${esc(p.instrumento||'Cuerda')}${p.verificado?' · ✓ Comprobado':''}</span><h3>${esc(p.nombre)} <small>(${esc(p.ciudad)})</small></h3>${m?`<div class="stars">★ ${m.media} <small>(${m.total})</small></div>`:''}<p>${esc(p.descripcion)}</p>${p.busca_grupo?`<p><span class="card-tag">♫ Busca compañeros para ${({duo:'un dúo',trio:'un trío',cuarteto:'un cuarteto'})[p.formato_grupo]||'tocar en dúo, trío o cuarteto'}</span></p>`:''}${p.estudios?`<p><strong>Estudios:</strong> ${esc(p.estudios)}</p>`:''}${p.experiencia?`<p><strong>Experiencia:</strong> ${esc(p.experiencia)}</p>`:''}${puede&&p.tipo==='musico'?`<button class="btn btn-primary btn-sm" onclick="solicitar('${p.id}','${esc(p.nombre).replace(/'/g,'')}')">Solicitar contacto</button>`:''}</article>`;}).join('');
+  const urlSegura=u=>/^https:\/\//i.test(u||'')?u:'';
+  g.innerHTML=lista.map(p=>{const m=p._media;const foto=urlSegura(p.foto_url),video=urlSegura(p.video_url);
+    return `<article class="card">${foto?`<img class="foto" src="${esc(foto)}" alt="Foto de ${esc(p.nombre)}" loading="lazy" onerror="this.remove()">`:''}<span class="card-tag">${p.tipo==='musico'?'Músico':'Evento'} · ${esc(p.instrumento||'Cuerda')}${p.verificado?' · ✓ Comprobado':''}</span><h3>${esc(p.nombre)} <small>(${esc(p.ciudad)})</small></h3>${m?`<div class="stars">★ ${m.media} <small>(${m.total})</small></div>`:''}<p>${esc(p.descripcion)}</p>${p.cache?`<p><strong>Caché orientativo:</strong> ${esc(p.cache)}</p>`:''}${p.busca_grupo?`<p><span class="card-tag">♫ Busca compañeros para ${({duo:'un dúo',trio:'un trío',cuarteto:'un cuarteto'})[p.formato_grupo]||'tocar en dúo, trío o cuarteto'}</span></p>`:''}${p.estudios?`<p><strong>Estudios:</strong> ${esc(p.estudios)}</p>`:''}${p.experiencia?`<p><strong>Experiencia:</strong> ${esc(p.experiencia)}</p>`:''}<div class="row">${video?`<a class="btn btn-secondary btn-sm" href="${esc(video)}" target="_blank" rel="noopener noreferrer">▶ Escuchar</a>`:''}${puede&&p.tipo==='musico'?`<button class="btn btn-primary btn-sm" onclick="solicitar('${p.id}','${esc(p.nombre).replace(/'/g,'')}')">Solicitar contacto</button>`:''}</div></article>`;}).join('');
 }
 
 
@@ -568,15 +641,15 @@ function mostrarRegistro2(){$('registro').classList.add('open');vista('vSolicitu
 $('fSol').addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target;
   const {error}=await sb.from('acuerdos').insert({organizador_id:yo.id,musico_id:destino,fecha:f.fecha.value,lugar:f.lugar.value.trim(),tarifa:f.tarifa.value.trim(),pago:f.pago.value.trim(),cancelacion:f.cancelacion.value.trim()});
-  if(error){msg(String(error.message).includes('valoraciones_pendientes')?MSG_VAL:String(error.message).includes('limite_solicitudes')?'Has alcanzado el límite de solicitudes por ahora. Podrás enviar más cuando te respondan o pasen 24 horas.':'No se pudo enviar la solicitud. Comprueba que tu ficha está aprobada.');return;}
+  if(error){msg(String(error.message).includes('valoraciones_pendientes')?MSG_VAL:String(error.message).includes('limite_prueba')?'Estás en periodo de prueba: hasta tener tu primera valoración positiva puedes tener 2 solicitudes en curso. Cuando te respondan o termine un evento podrás enviar más.':String(error.message).includes('limite_solicitudes')?'Has alcanzado el límite de solicitudes por ahora. Podrás enviar más cuando te respondan o pasen 24 horas.':'No se pudo enviar la solicitud. Comprueba que tu ficha está aprobada.');return;}
   f.reset();await refrescar();msg('Solicitud enviada. El músico la verá en su panel.',true);
 });
 
 
 async function cargarPanel(){
   if(!miPerfil){$('estadoFicha').textContent='Sesión iniciada. Para gestionar fichas, usa el enlace «Administración» al pie de la página.';$('listaAcuerdos').innerHTML='';return;}
-  {const E=miPerfil.estado;$('estadoFicha').innerHTML='Tu ficha <strong>'+esc(miPerfil.nombre)+'</strong>: <strong>'+esc(E)+'</strong>'+(E==='aprobado'?'.':E==='rechazado'?'. '+MSG_CONTACTO:E==='suspendido'?'. Tu cuenta está suspendida. Contacta con cuerdavivamusica@gmail.com.':'. Está pendiente de revisión manual; hasta entonces no se publica ni puedes usar acuerdos.');}
-  if(miPerfil.estado==='pendiente'){const {data:c}=await sb.rpc('mi_codigo');if(c)$('estadoFicha').innerHTML+='<br>Para verificar que eres tú, tu código es <strong>'+esc(c)+'</strong>.<br><strong>Con Instagram:</strong> envíalo por mensaje privado a '+esc(IG_PLATAFORMA)+' desde la cuenta que indicaste en tu ficha.<br><strong>Sin Instagram:</strong> escribe a cuerdavivamusica@gmail.com desde el correo con el que te registraste, con el código en el asunto, y añade un enlace a un vídeo tuyo o a un perfil público (conservatorio, web, YouTube...) donde se te pueda identificar.';}
+  {const E=miPerfil.estado;$('estadoFicha').innerHTML='Tu ficha <strong>'+esc(miPerfil.nombre)+'</strong>: <strong>'+esc(E)+'</strong>'+(E==='aprobado'?'.':E==='rechazado'?'. '+MSG_CONTACTO:E==='suspendido'?'. Tu cuenta está suspendida. Contacta con hola@cuerdavivamusica.es.':'. Está pendiente de revisión manual; hasta entonces no se publica ni puedes usar acuerdos.');}
+  if(miPerfil.estado==='pendiente'){$('estadoFicha').innerHTML+='<br>Tu ficha está pendiente de revisión manual; te avisaremos en este panel cuando esté aprobada. Mientras tanto, si quieres agilizarla, escríbenos por Instagram a '+esc(IG_PLATAFORMA)+' desde la cuenta que indicaste.';}
   {const part=miPerfil.tipo==='organizador'&&miPerfil.subtipo==='particular',ed=['pendiente','aprobado'].includes(miPerfil.estado);
   $('accionesPerfil').innerHTML=(ed?'<button class="btn btn-secondary btn-sm" onclick="abrirEditar()">Editar mi ficha</button>':'')+(part&&miPerfil.estado==='aprobado'?'<button class="btn btn-primary btn-sm" onclick="abrirEvento()">Añadir otro evento</button>':'');}
   const {data:pv}=await sb.rpc('pendientes_valoracion');
@@ -637,6 +710,10 @@ const privacyModal=$('privacyModal');
 function openPrivacyModal(e){if(e)e.preventDefault();privacyModal.classList.add('open');}
 function closePrivacyModal(){privacyModal.classList.remove('open');}
 privacyModal.addEventListener('click',e=>{if(e.target===privacyModal)closePrivacyModal();});
+const legalModal=$('legalModal');
+function openLegalModal(e){if(e)e.preventDefault();legalModal.classList.add('open');}
+function closeLegalModal(){legalModal.classList.remove('open');}
+legalModal.addEventListener('click',e=>{if(e.target===legalModal)closeLegalModal();});
 
 
 $('edInstrSel').innerHTML=document.querySelector('#fPerfil select[name=instrumento]').innerHTML;
