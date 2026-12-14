@@ -623,6 +623,8 @@ async function cargarDirectorio(){
   const sel=$('fInstr'),actual=sel.value;
   sel.innerHTML='<option value="">Todos los instrumentos</option>'+ins.map(i=>`<option${i===actual?' selected':''}>${esc(i)}</option>`).join('');
   pintarDirectorio();
+  const fid=new URLSearchParams(location.search).get('ficha');
+  if(fid){const el=document.getElementById('ficha-'+fid);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.style.outline='2px solid var(--primary)';}}
 }
 function pintarDirectorio(){
   const g=$('gridCards');if(!DIR.length)return;
@@ -632,10 +634,11 @@ function pintarDirectorio(){
   const puede=miPerfil&&miPerfil.tipo==='organizador'&&miPerfil.estado==='aprobado';
   const urlSegura=u=>/^https:\/\//i.test(u||'')?u:'';
   g.innerHTML=lista.map(p=>{const m=p._media;const foto=urlSegura(p.foto_url),video=urlSegura(p.video_url);
-    return `<article class="card">${foto?`<img class="foto" src="${esc(foto)}" alt="Foto de ${esc(p.nombre)}" loading="lazy" onerror="this.remove()">`:''}<span class="card-tag">${p.tipo==='musico'?'Músico':'Evento'} · ${esc(p.instrumento||'Cuerda')}${p.verificado?' · ✓ Comprobado':''}</span><h3>${esc(p.nombre)} <small>(${esc(p.ciudad)})</small></h3>${m?`<div class="stars">★ ${m.media} <small>(${m.total})</small></div>`:''}<p>${esc(p.descripcion)}</p>${p.cache?`<p><strong>Caché orientativo:</strong> ${esc(p.cache)}</p>`:''}${p.busca_grupo?`<p><span class="card-tag">♫ Busca compañeros para ${({duo:'un dúo',trio:'un trío',cuarteto:'un cuarteto'})[p.formato_grupo]||'tocar en dúo, trío o cuarteto'}</span></p>`:''}${p.estudios?`<p><strong>Estudios:</strong> ${esc(p.estudios)}</p>`:''}${p.experiencia?`<p><strong>Experiencia:</strong> ${esc(p.experiencia)}</p>`:''}<div class="row">${video?`<a class="btn btn-secondary btn-sm" href="${esc(video)}" target="_blank" rel="noopener noreferrer">▶ Escuchar</a>`:''}${puede&&p.tipo==='musico'?`<button class="btn btn-primary btn-sm" onclick="solicitar('${p.id}','${esc(p.nombre).replace(/'/g,'')}')">Solicitar contacto</button>`:''}</div></article>`;}).join('');
+    return `<article class="card" id="ficha-${p.id}">${foto?`<img class="foto" src="${esc(foto)}" alt="Foto de ${esc(p.nombre)}" loading="lazy" onerror="this.remove()">`:''}<span class="card-tag">${p.tipo==='musico'?'Músico':'Evento'} · ${esc(p.instrumento||'Cuerda')}${p.verificado?' · ✓ Comprobado':''}</span><h3>${esc(p.nombre)} <small>(${esc(p.ciudad)})</small></h3>${m?`<div class="stars">★ ${m.media} <small>(${m.total})</small></div>`:''}<p>${esc(p.descripcion)}</p>${p.cache?`<p><strong>Caché orientativo:</strong> ${esc(p.cache)}</p>`:''}${p.busca_grupo?`<p><span class="card-tag">♫ Busca compañeros para ${({duo:'un dúo',trio:'un trío',cuarteto:'un cuarteto'})[p.formato_grupo]||'tocar en dúo, trío o cuarteto'}</span></p>`:''}${p.estudios?`<p><strong>Estudios:</strong> ${esc(p.estudios)}</p>`:''}${p.experiencia?`<p><strong>Experiencia:</strong> ${esc(p.experiencia)}</p>`:''}<div class="row">${video?`<a class="btn btn-secondary btn-sm" href="${esc(video)}" target="_blank" rel="noopener noreferrer">▶ Escuchar</a>`:''}${puede&&p.tipo==='musico'?`<button class="btn btn-primary btn-sm" onclick="solicitar('${p.id}','${esc(p.nombre).replace(/'/g,'')}')">Solicitar contacto</button>`:''}<button class="btn btn-secondary btn-sm" onclick="compartirFicha('${p.id}')">Compartir ficha</button></div></article>`;}).join('');
 }
 
 
+async function compartirFicha(id){const p=DIR.find(x=>x.id===id);if(!p)return;const url=location.origin+location.pathname+'?ficha='+id;const texto='🎻 '+p.nombre+' · '+(p.instrumento||'Músico de cuerda')+' en '+p.ciudad+'. Escúchale y contacta en Cuerda Viva Música:';if(navigator.share){try{await navigator.share({title:p.nombre+' — Cuerda Viva Música',text:texto,url});return;}catch(e){if(e.name==='AbortError')return;}}window.open('https://wa.me/?text='+encodeURIComponent(texto+' '+url),'_blank','noopener');}
 function solicitar(id,nombre){destino=id;$('solDest').textContent=nombre;mostrarRegistro2();}
 function mostrarRegistro2(){$('registro').classList.add('open');vista('vSolicitud');}
 $('fSol').addEventListener('submit',async e=>{
