@@ -563,6 +563,7 @@ $('fPerfil').addEventListener('submit',async e=>{
   if(igv&&!/^[A-Za-z0-9._]{1,30}$/.test(igv)){msg('El usuario de Instagram no parece válido. Escríbelo sin espacios, por ejemplo @tucuenta.');return;}
   const d={tipo:f.tipo.value,subtipo:org?sub:null,nombre:v('nombre'),instrumento:f.instrumento.value||null,ciudad:v('ciudad'),descripcion:v('descripcion'),enlace:v('enlace'),cargo:ent?v('cargo'):null,evento_tipo:par?v('evento_tipo'):null,evento_fecha:par?v('evento_fecha'):null,evento_lugar:par?v('evento_lugar'):null,referencia:par?v('referencia'):null,instagram:$('c3').checked?v('instagram'):null,busca_grupo:(f.tipo.value==='musico'&&$('bgCheck').checked),formato_grupo:(f.tipo.value==='musico'&&$('bgCheck').checked)?(f.formato_grupo.value||null):null,foto_url:f.tipo.value==='musico'?v('foto_url'):null,video_url:f.tipo.value==='musico'?v('video_url'):null,cache:f.tipo.value==='musico'?v('cache'):null};
   if(!yo){
+    if(f.tipo.value==='musico'){const {count}=await sb.from('perfiles').select('id',{count:'exact',head:true}).eq('tipo','musico').eq('estado','aprobado');if(count!==null&&count>=40){msg('Hemos alcanzado el cupo de músicos fundadores de esta primera fase. Abrimos el registro de nuevo en enero: síguenos en Instagram @cuerdavivamusica para enterarte.');return;}}
     const b=$('bPerfil');if(b.disabled)return;esperar(b,60,'Crear cuenta y enviar ficha');
     const email=regEmail,password=regPass;
     const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin,data:d}});
