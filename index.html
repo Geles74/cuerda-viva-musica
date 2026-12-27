@@ -156,6 +156,7 @@ footer{background:#060304;border-top:1px solid rgba(212,169,79,.5);padding:2.4re
 <div id="vPerfil" style="display:none">
 <p id="regInfo" class="section-subtitle" style="display:none">Paso 2 de 2 · Cuenta para <strong id="regDe"></strong>. <a href="#" onclick="event.preventDefault();refrescar()">Cambiar correo</a></p>
 <p id="notaRech" class="notice" style="display:none"></p>
+<p id="notaBorrador" class="notice" style="display:none">Hemos recuperado los datos que habías empezado a escribir en este dispositivo. Puedes seguir donde lo dejaste.</p>
 <form id="fPerfil">
 <div class="fg"><label>¿Qué eres? *</label><select name="tipo" required onchange="camposTipo()"><option value="">Selecciona...</option><option value="musico">Músico / Agrupación de cuerda</option><option value="organizador">Organizador (entidad, sala, asociación, particular...)</option></select></div>
 <div id="restoFicha" style="display:none">
@@ -459,7 +460,7 @@ function camposTipo(){
 function irRegistro(){
   const email=$('aEmail').value.trim(),pw=$('aPass').value;
   if(!/^\S+@\S+\.\S+$/.test(email)||pw.length<8){msg('Escribe tu correo y una contraseña de al menos 8 caracteres para crear la cuenta.');return;}
-  regEmail=email;regPass=pw;msg('');$('fPerfil').reset();camposTipo();$('notaRech').style.display='none';$('regDe').textContent=email;modoCuenta(true);vista('vPerfil');
+  regEmail=email;regPass=pw;msg('');restaurarBorrador();camposTipo();$('notaRech').style.display='none';$('regDe').textContent=email;modoCuenta(true);vista('vPerfil');
 }
 async function avisarAdmin(p){
   try{await fetch('https://formsubmit.co/ajax/hola@cuerdavivamusica.es',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Nueva ficha pendiente de revisión - Cuerda Viva Música',Tipo:p.tipo,Nombre:p.nombre,Ciudad:p.ciudad,Aviso:'Entra en la web, Acceso y alta, Panel de administración para revisarla.'})});}catch(e){}
@@ -553,6 +554,37 @@ async function salir(){await sb.auth.signOut();refrescar();}
 sb.auth.onAuthStateChange(()=>{if($('registro').classList.contains('open'))refrescar();});
 
 
+
+const BORRADOR_CLAVE='cuerda-viva-borrador-ficha';
+function guardarBorrador(){
+  try{
+    const f=$('fPerfil'),datos={};
+    f.querySelectorAll('input,select,textarea').forEach(el=>{
+      if(!el.name||el.name==='web_empresa'||el.type==='password')return;
+      datos[el.name]=el.type==='checkbox'?el.checked:el.value;
+    });
+    ['c1','c2','c3'].forEach(id=>{const el=$(id);if(el)datos['_'+id]=el.checked;});
+    localStorage.setItem(BORRADOR_CLAVE,JSON.stringify(datos));
+  }catch(e){}
+}
+function restaurarBorrador(){
+  const f=$('fPerfil');f.reset();
+  try{
+    const datos=JSON.parse(localStorage.getItem(BORRADOR_CLAVE)||'null');
+    if(!datos){$('notaBorrador').style.display='none';return;}
+    Object.entries(datos).forEach(([nombre,valor])=>{
+      const el=nombre.startsWith('_')?$(nombre.slice(1)):f[nombre];
+      if(!el)return;
+      if(el.type==='checkbox')el.checked=!!valor;else el.value=valor||'';
+    });
+    toggleGrupo('bgCheck','bgFormato');
+    $('notaBorrador').style.display='block';
+  }catch(e){$('notaBorrador').style.display='none';}
+}
+function borrarBorrador(){try{localStorage.removeItem(BORRADOR_CLAVE);}catch(e){}$('notaBorrador').style.display='none';}
+$('fPerfil').addEventListener('input',guardarBorrador);
+$('fPerfil').addEventListener('change',guardarBorrador);
+
 $('fPerfil').addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target;
   const v=n=>f[n].value.trim()||null,org=f.tipo.value==='organizador',sub=org?f.subtipo.value:'',ent=sub==='entidad',par=sub==='particular';
@@ -569,14 +601,14 @@ $('fPerfil').addEventListener('submit',async e=>{
     const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin,data:d}});
     if(error){msg(traducir(error));return;}
     if(data.user&&data.user.identities&&!data.user.identities.length){await correoExistente(email,password,d);return;}
-    f.reset();camposTipo();regPass='';vista('vAuth');msg('Solicitud enviada. Revisa tu correo (mira también en spam) y pulsa el enlace de confirmación para activar tu cuenta.',true);
+    f.reset();camposTipo();borrarBorrador();regPass='';vista('vAuth');msg('Solicitud enviada. Revisa tu correo (mira también en spam) y pulsa el enlace de confirmación para activar tu cuenta.',true);
     return;
   }
   if(miPerfil&&miPerfil.estado==='rechazado'){await reenviar(d);return;}
   let {error}=await sb.from('perfiles').insert({id:yo.id,...d});
   if(error&&/foto_url|video_url|cache/.test(error.message||'')){const d2={...d};delete d2.foto_url;delete d2.video_url;delete d2.cache;({error}=await sb.from('perfiles').insert({id:yo.id,...d2}));}
   if(error){msg('No se pudo guardar la ficha. Inténtalo de nuevo.');return;}
-  avisarAdmin(d);
+  avisarAdmin(d);borrarBorrador();
   refrescar();msg('Ficha enviada. Si eres músico ya está publicada; si eres organizador la revisaremos manualmente, normalmente en 24-48 horas laborables.',true);
 });
 
