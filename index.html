@@ -189,7 +189,7 @@ footer{background:#060304;border-top:1px solid rgba(212,169,79,.5);padding:2.4re
 <div class="chk"><input type="checkbox" id="c1" required /><label for="c1">Confirmo que soy mayor de 18 años y que Cuerda Viva Música solo pone en contacto a las partes, sin ser parte de ningún acuerdo.</label></div>
 <div class="chk"><input type="checkbox" id="c2" required /><label for="c2">He leído y acepto la <a href="#privacidad" onclick="openPrivacyModal(event)">Política de Privacidad</a> y el <a href="#" onclick="openLegalModal(event)">Aviso Legal y Condiciones de Uso</a>.</label></div>
 </div>
-<div class="row"><button type="submit" id="bPerfil" class="btn btn-primary">Enviar ficha para revisión</button><button type="button" id="bYaCuenta" class="btn btn-secondary" style="display:none" onclick="refrescar()">Volver</button></div>
+<div class="row"><button type="submit" id="bPerfil" class="btn btn-primary">Enviar ficha para revisión</button><button type="button" id="bGuardarSeguir" class="btn btn-secondary" onclick="guardarYSeguir()">Guardar y continuar en otro momento</button><button type="button" id="bYaCuenta" class="btn btn-secondary" style="display:none" onclick="refrescar()">Volver</button></div>
 </form>
 </div>
 
@@ -580,6 +580,12 @@ function restaurarBorrador(){
     toggleGrupo('bgCheck','bgFormato');
     $('notaBorrador').style.display='block';
   }catch(e){$('notaBorrador').style.display='none';}
+}
+
+function guardarYSeguir(){
+  guardarBorrador();
+  ocultarRegistro();
+  alert('Datos guardados en este dispositivo. Cuando vuelvas, entra en Acceder o registrarme, escribe tu correo y contraseña y pulsa Crear cuenta: recuperarás la ficha donde la dejaste.');
 }
 function borrarBorrador(){try{localStorage.removeItem(BORRADOR_CLAVE);}catch(e){}$('notaBorrador').style.display='none';}
 $('fPerfil').addEventListener('input',guardarBorrador);
