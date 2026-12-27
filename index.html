@@ -174,7 +174,7 @@ footer{background:#060304;border-top:1px solid rgba(212,169,79,.5);padding:2.4re
 <div class="fg"><label for="aPass">Contraseña (mínimo 8 caracteres)</label><input type="password" id="aPass" minlength="8" autocomplete="current-password" /><label class="chk"><input type="checkbox" onchange="$('aPass').type=this.checked?'text':'password'" />Mostrar contraseña</label></div>
 </div>
 <div class="row"><button type="button" id="bEntrar" class="btn btn-primary" onclick="entrar()">Entrar</button><button type="button" class="btn btn-secondary" onclick="irRegistro()">Crear cuenta</button></div>
-<p class="section-subtitle" style="margin-top:1rem">Escribe tu correo y una contraseña y pulsa Crear cuenta: en el siguiente paso elegirás si eres músico u organizador y completarás tu ficha. Recibirás un correo de confirmación: al pulsar el enlace, tu ficha de músico se publica al momento. Si eres organizador, revisaremos tu ficha manualmente, normalmente en 24-48 horas laborables, antes de que puedas contactar con músicos.</p>
+<p class="section-subtitle" style="margin-top:1rem"><strong>¿Ya tienes cuenta?</strong> Escribe tu correo y tu contraseña y pulsa <strong>Entrar</strong>: verás tu ficha, tus solicitudes y tus acuerdos.<br><strong>¿Empezaste el registro y no lo terminaste?</strong> Entra con el mismo correo y contraseña y seguirás donde lo dejaste. Si guardaste los datos de tu ficha en este dispositivo, escribe el mismo correo y contraseña y pulsa <strong>Crear cuenta</strong>: recuperarás lo que habías escrito.<br><strong>¿Es tu primera vez?</strong> Escribe tu correo y una contraseña y pulsa <strong>Crear cuenta</strong>: en el siguiente paso elegirás si eres músico u organizador y completarás tu ficha. Recibirás un correo de confirmación: al pulsar el enlace, tu ficha de músico se publica al momento. Si eres organizador, revisaremos tu ficha manualmente, normalmente en 24-48 horas laborables, antes de que puedas contactar con músicos.</p>
 </div>
 
 
@@ -610,7 +610,7 @@ function restaurarBorrador(){
 function guardarYSeguir(){
   guardarBorrador();
   ocultarRegistro();
-  alert('Datos guardados en este dispositivo. Cuando vuelvas, entra en Acceder o registrarme, escribe tu correo y contraseña y pulsa Crear cuenta: recuperarás la ficha donde la dejaste.');
+  alert('Datos guardados en este dispositivo. Cuando vuelvas, entra en Acceso y alta, escribe tu correo y contraseña y pulsa Crear cuenta: recuperarás la ficha donde la dejaste.');
 }
 function borrarBorrador(){try{localStorage.removeItem(BORRADOR_CLAVE);}catch(e){}$('notaBorrador').style.display='none';}
 $('fPerfil').addEventListener('input',guardarBorrador);
