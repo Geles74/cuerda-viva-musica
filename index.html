@@ -83,6 +83,21 @@ footer{background:#060304;border-top:1px solid rgba(212,169,79,.5);padding:2.4re
 .modal-card h2{color:var(--primary-h);font-size:1.7rem;margin-bottom:.85rem}.modal-card h3{color:var(--primary-h);font-size:1.4rem}.modal-card h4{margin:1rem 0 .25rem;font-size:1.05rem;color:var(--text)}
 .modal-card p{font-size:.88rem;color:var(--muted);margin-bottom:.5rem}
 #cvFirma{width:100%;background:#fff;border-radius:2px;touch-action:none;margin:.5rem 0}
+
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:640px;margin:0 auto 1.2rem}
+.door{display:block;padding:1.05rem 1rem;border-radius:3px;text-align:center;cursor:pointer;font-family:var(--sans)}
+.door strong{display:block;font-family:var(--serif);font-size:1.45rem;line-height:1.15}
+.door span{display:block;font-size:.82rem;margin-top:.25rem}
+.door-music{background:linear-gradient(135deg,#f1d58a,#c99a3b 60%,#a97c24);color:#1a0d05;border:1px solid #f1d58a;box-shadow:0 4px 18px rgba(212,169,79,.28)}
+.door-event{background:rgba(10,6,7,.55);color:var(--primary-h);border:1px solid rgba(212,169,79,.65)}
+.door:hover{filter:brightness(1.08);text-decoration:none}
+.hero-search{max-width:720px;margin:0 auto;background:rgba(10,6,7,.62);border:1px solid rgba(212,169,79,.45);padding:1rem;text-align:left}
+.hero-search h2{font-size:1.35rem;color:var(--primary-h);text-align:center;margin-bottom:.75rem}
+.hero-search-grid{display:grid;grid-template-columns:1fr 1fr auto;gap:.65rem}
+.trust-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.65rem;max-width:720px;margin:1rem auto 0}
+.trust-row div{border:1px solid rgba(212,169,79,.35);background:rgba(10,6,7,.45);padding:.7rem .4rem;font-size:.78rem;font-weight:600;letter-spacing:.4px}
+.hero-steps{margin-top:1rem;font-size:.86rem;color:#e8dcc9}
+@media(max-width:640px){.doors{grid-template-columns:1fr}.hero-search-grid{grid-template-columns:1fr}.trust-row{grid-template-columns:1fr 1fr 1fr}.trust-row div{font-size:.7rem;padding:.6rem .2rem}}
 @media(max-width:640px){.curtain{width:26px}.hero{padding:4.4rem 1rem 5.4rem}.nav{justify-content:center}.story-box,.form-box{padding:1.4rem}.modal-card{padding:1.2rem}}
 </style>
 </head>
@@ -92,11 +107,23 @@ footer{background:#060304;border-top:1px solid rgba(212,169,79,.5);padding:2.4re
 
 
 <section id="inicio" class="hero"><div class="curtain l"></div><div class="curtain r"></div><div class="spot"></div><div class="hero-in">
-<div class="badge">Músicos verificables · Contactos protegidos</div>
-<h1>El punto de encuentro para los músicos de cuerda que buscan su lugar en el escenario</h1>
-<p>Una plataforma independiente creada para dar visibilidad real, fiabilidad y oportunidades laborales a intérpretes de cuerda mayores de 18 años y organizadores de conciertos en directo.</p>
-<div class="cta"><button type="button" class="btn btn-primary" onclick="mostrarRegistro()">Acceder o registrarme</button><a href="#directorio" class="btn btn-secondary">Explorar directorio</a></div>
-<div class="notas">♪ ♫ ♩ ♬ ♪</div>
+<div class="badge">Comunidad Valenciana · Contactos protegidos</div>
+<h1>Música de cuerda para tu evento, cerca de ti</h1>
+<p>Encuentra músicos de cuerda de la Comunidad Valenciana, escucha su vídeo y contacta con ellos sin publicar tu teléfono ni tu correo.</p>
+<div class="doors">
+<button type="button" class="door door-music" onclick="mostrarRegistro()"><strong>Soy músico</strong><span>Crear mi ficha</span></button>
+<a href="#directorio" class="door door-event"><strong>Busco música</strong><span>para mi evento</span></a>
+</div>
+<div class="hero-search">
+<h2>¿Qué buscas?</h2>
+<div class="hero-search-grid">
+<select id="hInstr" aria-label="Instrumento"><option value="">Todos los instrumentos</option><option>Violín</option><option>Viola</option><option>Violonchelo</option><option>Contrabajo</option><option value="Dúo / Trío / Cuarteto de cuerda">Cuarteto de cuerda</option><option>Arpa</option></select>
+<input type="text" id="hCiudad" placeholder="Ciudad: Valencia, Castellón..." aria-label="Ciudad" />
+<button type="button" class="btn btn-primary" onclick="buscarDesdePortada()">Ver músicos</button>
+</div>
+</div>
+<div class="trust-row"><div>Sin ánimo de lucro</div><div>Sin comisiones</div><div>Contacto protegido</div></div>
+<p class="hero-steps">Busca · Escucha su vídeo · Solicita contacto<br><small>Organizadores revisados · Acuerdo firmado con PDF · Oportunidades para músicos</small></p>
 </div></section>
 
 
@@ -110,7 +137,6 @@ footer{background:#060304;border-top:1px solid rgba(212,169,79,.5);padding:2.4re
 <div class="pillar"><h3>Contactos protegidos</h3><p>Los organizadores se revisan manualmente antes de poder contactar, y las fichas de músicos pueden llevar la insignia ✓ Comprobado tras verificar su enlace o Instagram. Ningún dato de contacto es público: el músico decide si acepta cada solicitud y solo entonces se abre un chat privado entre las dos partes.</p></div>
 <div class="pillar"><h3>Plataforma en evolución contigo</h3><p>Somos un proyecto de nueva creación abierto a crecer junto a la comunidad. Cuéntanos qué mejorarías a través del buzón de sugerencias.</p></div>
 </div>
-<div style="text-align:center"><button type="button" class="btn btn-primary" onclick="mostrarRegistro()">Solicitar mi alta como músico o evento</button></div>
 </section>
 
 
@@ -664,6 +690,16 @@ async function cargarDirectorio(){
   pintarDirectorio();
   const fid=new URLSearchParams(location.search).get('ficha');
   if(fid){const el=document.getElementById('ficha-'+fid);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.style.outline='2px solid var(--primary)';}}
+}
+
+function buscarDesdePortada(){
+  const instr=$('hInstr').value,ciudad=$('hCiudad').value.trim();
+  $('fTipo').value='musico';
+  const sel=$('fInstr');
+  if(instr&&![...sel.options].some(o=>o.value===instr)){const o=document.createElement('option');o.value=instr;o.textContent=instr;sel.appendChild(o);}
+  sel.value=instr;$('fCiudad').value=ciudad;
+  pintarDirectorio();
+  document.getElementById('directorio').scrollIntoView({behavior:'smooth'});
 }
 function pintarDirectorio(){
   const g=$('gridCards');if(!DIR.length)return;
