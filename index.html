@@ -99,11 +99,20 @@ footer{background:#060304;border-top:1px solid rgba(212,169,79,.5);padding:2.4re
 .hero-steps{margin-top:1rem;font-size:.86rem;color:#e8dcc9}
 @media(max-width:640px){.doors{grid-template-columns:1fr}.hero-search-grid{grid-template-columns:1fr}.trust-row{grid-template-columns:1fr 1fr 1fr}.trust-row div{font-size:.7rem;padding:.6rem .2rem}}
 @media(max-width:640px){.curtain{width:26px}.hero{padding:4.4rem 1rem 5.4rem}.nav{justify-content:center}.story-box,.form-box{padding:1.4rem}.modal-card{padding:1.2rem}}
+
+.blog-vip-box{border:1px solid rgba(212,169,79,.45);background:rgba(10,6,7,.35);padding:1.4rem;margin:2rem 0}
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.blog-card{border:1px solid rgba(212,169,79,.3);padding:1rem;background:rgba(255,248,235,.04)}
+.blog-card h3{color:var(--primary-h);margin:.4rem 0}
+.blog-tag{font-size:.72rem;letter-spacing:.6px;text-transform:uppercase;color:#d4a94f;font-weight:700}
+.blog-article{border-top:1px solid rgba(212,169,79,.35);padding:1.2rem 0}
+.blog-article h3{color:var(--primary-h)}
+.blog-sources{font-size:.85rem;opacity:.9}
 </style>
 </head>
 <body>
 <header><div class="nav"><div class="brand">♪ Cuerda Viva <span>Música</span></div>
-<nav><a href="#inicio">Inicio</a><a href="#como-funciona">Cómo funciona</a><a href="#directorio">Músicos y Eventos</a><a href="#oportunidades">Oportunidades</a><a href="#registro">Acceso y alta</a><a href="#sugerencias">Sugerencias</a><a href="#contacto">Contacto</a><a href="#privacidad">Privacidad</a><a href="https://instagram.com/cuerdavivamusica" target="_blank" rel="noopener noreferrer" class="nav-ig" aria-label="Instagram de Cuerda Viva Música">Instagram</a></nav></div></header>
+<nav><a href="#inicio">Inicio</a><a href="#como-funciona">Cómo funciona</a><a href="#directorio">Músicos y Eventos</a><a href="#oportunidades">Oportunidades</a><a href="#blog-vip">Blog VIP</a><a href="#registro">Acceso y alta</a><a href="#sugerencias">Sugerencias</a><a href="#contacto">Contacto</a><a href="#privacidad">Privacidad</a><a href="https://instagram.com/cuerdavivamusica" target="_blank" rel="noopener noreferrer" class="nav-ig" aria-label="Instagram de Cuerda Viva Música">Instagram</a></nav></div></header>
 
 
 <section id="inicio" class="hero"><div class="curtain l"></div><div class="curtain r"></div><div class="spot"></div><div class="hero-in">
@@ -311,6 +320,24 @@ footer{background:#060304;border-top:1px solid rgba(212,169,79,.5);padding:2.4re
 <p class="section-subtitle" style="text-align:center">¿Conoces un curso u orquesta de cuerda en España que debería estar aquí? Cuéntanoslo en el buzón de sugerencias.</p>
 </section>
 
+
+<section id="blog-vip" class="blog-vip-box">
+<h2 class="section-title" style="text-align:center">Blog VIP para músicos registrados</h2>
+<p class="section-subtitle" style="text-align:center">Guías prácticas para estudiantes de cuerda de conservatorios de la Comunidad Valenciana que quieren tocar fuera del conservatorio. Información comprobada y fuentes citadas al final de cada artículo.</p>
+<div id="blogBloqueado">
+<div class="blog-grid">
+<article class="blog-card"><span class="blog-tag">Solo registrados</span><h3>Cómo hacer tu ficha para que te contraten</h3><p>Foto, vídeo, ciudad y descripción: qué poner y qué evitar.</p></article>
+<article class="blog-card"><span class="blog-tag">Solo registrados</span><h3>Cuánto cobrar por tocar en una boda</h3><p>Cómo calcular tu precio sin regalar tu trabajo.</p></article>
+<article class="blog-card"><span class="blog-tag">Solo registrados</span><h3>Qué vídeo poner si aún no tienes bolos</h3><p>Graba con el móvil una muestra clara y honesta.</p></article>
+<article class="blog-card"><span class="blog-tag">Solo registrados</span><h3>Cómo facturar tu primer bolo</h3><p>Opciones habituales para estudiantes, con fuentes oficiales.</p></article>
+<article class="blog-card"><span class="blog-tag">Solo registrados</span><h3>Museos y ayuntamientos: cómo se entra</h3><p>Qué propuesta presentar y a quién dirigirla.</p></article>
+<article class="blog-card"><span class="blog-tag">Solo registrados</span><h3>Checklist antes de aceptar un evento</h3><p>Horario, lugar, pago, cancelación y repertorio.</p></article>
+</div>
+<p style="text-align:center;margin-top:1rem"><strong>Este contenido es un regalo para los músicos registrados en Cuerda Viva.</strong></p>
+<p style="text-align:center"><button type="button" class="btn btn-primary" onclick="mostrarRegistro()">Crear mi ficha o entrar</button></p>
+</div>
+<div id="blogContenido" style="display:none"></div>
+</section>
 <section id="sugerencias" class="form-box">
 <h2 class="section-title">Buzón de Sugerencias y Mejoras</h2>
 <p class="section-subtitle">Tu opinión nos ayuda a crecer. Cuéntanos qué funciones crees que le hacen falta a la página o qué cambiarías.</p>
@@ -424,6 +451,22 @@ function ocultarRegistro(){modoAdmin=false;$('registro').classList.remove('open'
 document.querySelectorAll('a[href="#registro"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();mostrarRegistro();}));
 
 
+
+const ARTICULOS_VIP=[
+{t:'Cómo hacer tu ficha de músico de cuerda para que te contraten',c:'<p>Tu ficha debe responder en pocos segundos a tres preguntas: qué instrumento tocas, en qué ciudad estás y cómo suenas. Pon una foto clara con tu instrumento, un enlace a un vídeo donde se te vea y se te oiga bien, y una descripción breve con tu formación y el tipo de eventos que aceptas.</p><p>Evita frases genéricas. Es mejor escribir «violonchelista en Valencia, estudiante de superior, repertorio clásico y bandas sonoras para ceremonias» que «música para todo tipo de eventos». La concreción da confianza.</p>',f:'Cuerda Viva Música, normas de ficha y verificación de la propia plataforma.'},
+{t:'Cuánto cobrar por tocar en una boda siendo estudiante de conservatorio',c:'<p>No hay una tarifa oficial única. Calcula tu precio sumando tiempo de actuación, desplazamiento, espera, ensayo de repertorio especial y número de músicos. Un precio cerrado por escrito evita malentendidos.</p><p>Como referencia orientativa, en Cuerda Viva se han visto actuaciones municipales adjudicadas por 600 € y 1.000 € según formato y entidad; no son tarifas obligatorias ni garantizan lo que pagará un particular.</p>',f:'Ayuntamiento de València, buscador de contratos menores: actuación en Casa Museo Benlliure y Museu de la Mar. Precios orientativos, revisados en diciembre de 2026.'},
+{t:'Qué vídeo poner en tu ficha si todavía no tienes bolos',c:'<p>Graba una pieza breve que domines, con buena luz, instrumento visible y sonido limpio. No necesitas un concierto profesional: necesitas que quien te contrata compruebe que tocas en directo y que tu imagen es cuidada.</p><p>Sube el vídeo a tu canal y enlázalo en la ficha. Así controlas tu contenido y la web carga rápida.</p>',f:'Cuerda Viva Música, criterio de vídeo enlazado y no subido a la plataforma.'},
+{t:'Cómo facturar tu primer bolo sin ser autónomo',c:'<p>Antes de aceptar un bolo pagado, pregunta cómo te van a pagar y si necesitan factura. Si actúas para una empresa u organizador, puedes cotizar como artista por cuenta ajena en el Régimen General; si trabajas por tu cuenta de forma habitual, corresponde alta como autónomo en el RETA.</p><p>Muchos organizadores pagan bolos reteniendo IRPF sin que el músico emita factura: eso encaja cuando hay contrato laboral especial de artista y nómina, con alta en Seguridad Social y retención mínima del 2 % según cálculo. Si no hay nómina ni factura, la retención por sí sola no lo deja todo regularizado: pide contrato o recibo, certificado de retenciones y comprobante del alta. En facturas a empresas o entidades suele aplicarse retención de IRPF del 15 %, o 7 % en los supuestos reducidos. El IVA de la actuación depende de quién organiza y de si facturas como persona física.</p><p>No improvises ni firmes sin entenderlo. Si vas a actuar con regularidad, pide asesoramiento fiscal especializado en músicos antes de empezar.</p>',f:'Seguridad Social, Guía práctica para Artistas; Gestoría para Artistas, facturar un bolo sin ser autónomo; Asesor Fiscales, IRPF e IVA para músicos y artistas; Real Decreto 1435/1985, relación laboral especial de artistas; Ley 35/2006 IRPF art. 17.2.j; Ley 37/1992 IVA art. 7.5.º; Reglamento IRPF art. 95; Seguridad Social, Guía práctica para Artistas; Gestoría para Artistas y Asesor Fiscales, guías para músicos. Información general, no asesoramiento fiscal personalizado.'},
+{t:'Música de cuerda en museos y ayuntamientos: cómo se entra',c:'<p>Los museos municipales programan visitas, talleres y actividades especiales. No suele haber una convocatoria abierta permanente para músicos: se presenta una propuesta concreta al servicio que programa.</p><p>Prepara un dosier corto con formato, duración, repertorio, vídeo, necesidades técnicas y precio cerrado. Pregunta cuándo preparan la programación y qué procedimiento de contratación siguen.</p>',f:'Ayuntamiento de València, programación Navidad 2026 Museos Municipales y contactos museos@valencia.es y vlcmuseuseducatius2@valencia.es.'},
+{t:'Qué preguntar antes de aceptar tocar en un evento',c:'<p>Confirma fecha, hora de llegada, lugar exacto, duración, repertorio, amplificación, espacio para tocar, comida o descanso, desplazamiento, forma de pago y condiciones de cancelación.</p><p>Déjalo por escrito en el acuerdo de Cuerda Viva. Si algo cambia, que quede también por escrito.</p>',f:'Cuerda Viva Música, acuerdo y consejos de seguridad de la plataforma.'}
+];
+function pintarBlogVip(){
+ const ok=!!(esAdmin||(miPerfil&&miPerfil.tipo==='musico'));
+ const b=$('blogBloqueado'),c=$('blogContenido');if(!b||!c)return;
+ b.style.display=ok?'none':'block';c.style.display=ok?'block':'none';
+ if(ok&&!c.innerHTML){c.innerHTML=ARTICULOS_VIP.map(a=>'<article class="blog-article"><span class="blog-tag">Blog VIP</span><h3>'+esc(a.t)+'</h3>'+a.c+'<p class="blog-sources"><strong>Fuentes:</strong> '+esc(a.f)+'</p><p class="blog-sources">Última revisión: diciembre de 2026.</p></article>').join('');}
+}
+
 async function refrescar(){
   msg('');
   const {data:{session}}=await sb.auth.getSession();
@@ -442,7 +485,7 @@ async function refrescar(){
   if(rech)$('notaRech').textContent='Tu solicitud fue rechazada. Corrige los datos y vuelve a enviarla (intento '+((miPerfil.intentos||1)+1)+' de 3).';
   vista(!yo?'vAuth':(miPerfil&&miPerfil.cambiar_clave)?'vClave':(rech||(!miPerfil&&!esAdmin))?'vPerfil':'vPanel');
   if(miPerfil||esAdmin)await cargarPanel();
-  cargarDirectorio();
+  cargarDirectorio();pintarBlogVip();
 }
 
 
