@@ -855,6 +855,7 @@ function toggleGrupo(cb,sel){const c=$(cb),x=$(sel);x.style.display=c.checked?'b
 $('bgCheck').addEventListener('change',()=>toggleGrupo('bgCheck','bgFormato'));
 $('edBgCheck').addEventListener('change',()=>toggleGrupo('edBgCheck','edBgFormato'));
 refrescar();
+if(location.hash==='#registro')mostrarRegistro();
 </script>
 </body>
 </html>
